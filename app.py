@@ -27,7 +27,7 @@ def get_vllm_models(url):
         models = requests.get(f"{url}/models", timeout=2).json()
         return [m["id"] for m in models["data"]]
     except Exception:
-        return ["Qwen/Qwen2.5-0.5B-Instruct"]
+        return ["Qwen/Qwen2.5-7B-Instruct"]
 
 
 available_models = get_vllm_models(vllm_server_url)

@@ -9,7 +9,7 @@
 # MODEL_NAME="google/gemma-2b-it" (HuggingFace)
 # MODEL_NAME="./path/to/model.gguf" (Local GGUF)
 
-MODEL_NAME="Qwen/Qwen2.5-0.5B-Instruct"
+MODEL_NAME="Qwen/Qwen2.5-7B-Instruct"
 
 echo "Starting vLLM CPU server for model $MODEL_NAME..."
 echo "Ensure you have installed vllm-cpu."
@@ -19,4 +19,5 @@ python -m vllm.entrypoints.openai.api_server \
     --model $MODEL_NAME \
     --port 8000 \
     --trust-remote-code \
-    --chat-template chat_template.jinja
+    --chat-template chat_template.jinja \
+    --max-model-len 8192
